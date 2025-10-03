@@ -1,0 +1,163 @@
+================================================================================
+                          RESULTADOS DE ALGUNS TESTES
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    NORMALIZAÇÃO COM OMBROS - Com Z e Visibilidade           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Mantendo keypoints 0 ao 22:
+    • RandomForest:    0.3249
+    • KNN:             0.0659
+    • Rede Neural:     0.1527
+
+  Mantendo keypoints 11 ao 22:
+    • RandomForest:    0.3429
+    • KNN:             0.1275
+    • Rede Neural:     0.2343
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              NORMALIZAÇÃO COM OMBROS - Sem Z e Sem Visibilidade             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Keypoints 11 ao 22:
+    • RandomForest:    0.3526
+    • KNN:             0.2136
+    • Rede Neural:     0.2976
+
+  Keypoints 11 ao 22 - Normalização antiga (sem ombros):
+    • RandomForest:    0.3889
+    • KNN:             0.2375
+    • Rede Neural:     0.3210
+
+  Keypoints 15 ao 22 - Normalização antiga (sem ombros):
+    • RandomForest:    0.3777
+    • KNN:             0.3094
+    • Rede Neural:     0.3724
+
+================================================================================
+                         EXPERIMENTOS COM PCA E FEATURES
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    Aggregate Frame Features (256 × 8)                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Keypoints 15 ao 22 - Com médias:
+    • RandomForest:    0.4349
+    • KNN:             0.2886
+    • Rede Neural:     0.3789
+
+  Com PCA - 9 features (0.95):
+    • RandomForest:    0.2822
+    • KNN:             0.2523
+    • Rede Neural:     0.3063
+
+  Com PCA - 16 features (0.995):
+    • RandomForest:    0.3246
+    • KNN:             0.2653
+    • Rede Neural:     0.3604
+
+  Com PCA - 31 features (0.999):
+    • RandomForest:    0.3229
+    • KNN:             0.2798
+    • Rede Neural:     0.3593
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    Aggregate Keypoint Features                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Keypoints 15 ao 22 (64 features):
+    • RandomForest:    0.3332
+    • KNN:             0.1676
+    • Rede Neural:     0.2833
+
+  Keypoints 11 ao 22 (96 features):
+    • RandomForest:    0.3607
+    • KNN:             0.1352
+    • Rede Neural:     0.2354
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│             Features Combinadas (Frame + Keypoint)                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Keypoints 11 ao 22 (2048 + 96 = 2144 features):
+    • RandomForest:    0.4163
+    • KNN:             0.2334
+    • Rede Neural:     0.3724
+
+  Keypoints 11 ao 22 (2144 features) - PCA 99:
+    • RandomForest:    0.2905
+    • KNN:             0.2188
+    • Rede Neural:     0.3069
+
+  Keypoints 11 ao 22 (2144 features) - PCA 999:
+    • RandomForest:    0.3266
+    • KNN:             0.2313
+    • Rede Neural:     0.3342
+
+  Keypoints 15 ao 22 (2048 + 64 = 2112 features):
+    • RandomForest:    0.4460
+    • KNN (k=5):       0.2884
+    • KNN (k=3):       0.2905
+    • Rede Neural:     0.3744
+
+================================================================================
+                         NOVAS FEATURES E EXTRAÇÕES
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           New Features                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Com X, Y e Z (versão 1):
+    • RandomForest:    0.1292
+    • KNN:             0.0765
+    • Rede Neural:     0.1391
+
+  Com X e Y (versão 2 - flat):
+    • RandomForest:    0.3760
+    • KNN:             0.1114
+    • Rede Neural:     0.2037
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    Extract Derived/Advanced Features                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  extract_derived_features:
+    • RandomForest:    0.2963
+    • KNN:             0.0748
+    • Rede Neural:     0.1682
+
+  extract_advanced_features (teste 1):
+    • RandomForest:    0.2924
+    • KNN:             0.0754
+    • Rede Neural:     0.1682
+
+  extract_advanced_features (teste 2):
+    • RandomForest:    0.2971
+    • KNN:             0.1114
+    • Rede Neural:     0.1814
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         Combinações Finais                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Médias + New Features (X e Y - flat):
+    • RandomForest:    0.4824
+    • KNN:             0.1428
+    • Rede Neural:     0.3113
+
+  Sem normalização com ombros (sem PCA, muitas features):
+    • RandomForest:    0.4300
+    • KNN:             0.3501
+    • Rede Neural:     0.4039
+
+  Normalização com ombros (sem PCA, muitas features):
+    • RandomForest:    0.4096
+    • KNN:             0.3437
+    • Rede Neural:     0.3834
+
+================================================================================
+                                  FIM DOS TESTES
+================================================================================
